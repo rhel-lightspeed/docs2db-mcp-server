@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- Refresh runtime and development dependencies to current supported versions, including FastMCP 4, and raise declared dependency floors.
+- Set the explicit pytest-asyncio fixture loop scope required by current pytest-asyncio releases.
+
 ### Security
 
 - Sanitize error responses in `search_documents` tool — return generic `"internal search error"` instead of raw exception text that could leak internal infrastructure details (RSPEED-3363)
@@ -30,7 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Version now sourced from `__version__` in `__init__.py` via hatch dynamic versioning — eliminates dual-maintenance with `pyproject.toml`
-- Renamed distribution package from `docs2db-mcp-server` to `docs2db-mcp` to match import name `docs2db_mcp`
 - Deferred heavy `docs2db-api` imports (torch, transformers) in `engine.py` to reduce module load time (RSPEED-3047)
 - Migrated startup health check and engine shutdown to FastMCP lifespan hook for proper async lifecycle management (RSPEED-3047)
 - Simplified `__main__.py` — removed manual `asyncio.run()` calls for health check and cleanup (RSPEED-3047)

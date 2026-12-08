@@ -1,5 +1,5 @@
 [project]
-name = "docs2db-mcp"
+name = "docs2db-mcp-server"
 description = "MCP server for docs2db-api RAG queries"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -30,10 +30,10 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastmcp >=3.4.0, <4",
-    "docs2db-api",
-    "pydantic >=2.13.4",
-    "pydantic-settings >=2.14.1",
+    "fastmcp >=4.2.7, <5",
+    "docs2db-api>=0.3.2",
+    "pydantic >=2.14.4",
+    "pydantic-settings >=2.16.4",
 ]
 dynamic = ["version"]
 
@@ -46,13 +46,13 @@ Changelog = "https://github.com/rhel-lightspeed/docs2db-mcp-server/blob/main/CHA
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.6.0",
-    "pyright>=1.1.410",
-    "pytest>=9.0.3",
-    "pytest-asyncio>=1.4.0",
+    "pre-commit>=4.7.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "pytest-randomly>=4.1.0",
-    "ruff>=0.15.15",
+    "pytest-randomly>=5.1.0",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
@@ -72,6 +72,7 @@ venv = ".venv"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 addopts = "--cov=docs2db_mcp --cov-report=term-missing"
 markers = [
     "no_ci: tests requiring external services (excluded from make test-ci)",
