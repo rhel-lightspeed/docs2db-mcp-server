@@ -29,7 +29,7 @@ _MAX_QUERY_LENGTH = 2000
         "- Release notes, package updates, and technical procedures\n"
         "Returns official documentation with exact version information."
     ),
-    annotations=ToolAnnotations(readOnlyHint=True),
+    annotations=ToolAnnotations(read_only_hint=True),
 )
 async def search_documents(
     query: Annotated[

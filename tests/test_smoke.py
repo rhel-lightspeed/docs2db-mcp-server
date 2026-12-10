@@ -14,7 +14,7 @@ class TestImports:
 
         assert docs2db_mcp.__version__
         assert isinstance(docs2db_mcp.__version__, str)
-        assert docs2db_mcp.__version__ == version("docs2db-mcp")
+        assert docs2db_mcp.__version__ == version("docs2db-mcp-server")
 
     def test_server_module(self):
         from docs2db_mcp import server
